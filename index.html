@@ -122,6 +122,7 @@ footer{padding:32px 0;color:var(--mute);font-size:.92rem}
 .who{margin-top:auto;padding:16px 12px 0;opacity:.85;font-size:.85rem}
 .main{padding:24px;min-width:0}
 .vt{font:700 1.3rem var(--f-head);margin-bottom:14px}
+.sub2{font:700 1.05rem var(--f-head);margin:26px 0 0}
 .hint{color:var(--mute);font-size:.95rem;margin:-6px 0 4px}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .fi{width:100%;font:400 .95rem var(--f-body);padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink)}
@@ -275,12 +276,12 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
     <div class="wrap">
       <div class="head">
         <h2>Prueba Ferrovent aquí mismo</h2>
-        <p>Una versión de práctica con datos de ejemplo. Vende, revisa el inventario, guarda cotizaciones y mira a quién se le puede dar crédito. Nada de lo que hagas aquí se guarda.</p>
+        <p>Una versión de práctica con datos de ejemplo. Registra ventas, revisa el inventario, guarda cotizaciones y mira a quién se le puede dar crédito. Nada de lo que hagas aquí se guarda.</p>
       </div>
       <div class="app">
         <aside class="side">
           <strong class="shop">Ferretería El Tornillo</strong>
-          <button class="mn" type="button" data-v="vender" aria-pressed="true">Vender</button>
+          <button class="mn" type="button" data-v="vender" aria-pressed="true">Ventas</button>
           <button class="mn" type="button" data-v="inventario" aria-pressed="false">Inventario</button>
           <button class="mn" type="button" data-v="cotizaciones" aria-pressed="false">Cotizaciones</button>
           <button class="mn" type="button" data-v="credito" aria-pressed="false">Crédito</button>
@@ -288,7 +289,7 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
         </aside>
         <div class="main">
           <div class="view" data-v="vender">
-            <p class="vt">Vender</p>
+            <p class="vt">Ventas</p>
             <div class="vgrid">
               <div>
                 <input class="fi" id="dq" type="search" placeholder="Buscar producto" aria-label="Buscar producto">
@@ -303,6 +304,8 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
                 <p class="msg" id="dmsg" role="status"></p>
               </div>
             </div>
+            <p class="sub2">Ventas registradas</p>
+            <div class="tbw"><table class="tb"><thead><tr><th>Factura</th><th>Cliente</th><th>Pago</th><th>Total</th></tr></thead><tbody id="dvts"></tbody></table></div>
           </div>
           <div class="view" data-v="inventario" hidden>
             <p class="vt">Inventario</p>
@@ -463,6 +466,7 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
     {n:"Distribuidora López",r:false,m:true,s:0,l:0}
   ];
   var K=[{n:"COT-0001",c:1,it:[[0,10],[1,20]],e:"Pendiente"}];
+  var V=[{n:"000-001-01-00000123",c:"Juan Pérez",t:"Contado",m:644}];
   var cart=[],tipo="contado",fac=124;
   var d=document,$=function(id){return d.getElementById(id)};
   function L(n){return "L "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -498,6 +502,9 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
     $("dcots").innerHTML=K.map(function(k,i){
       return '<tr><td>'+k.n+'</td><td>'+C[k.c].n+'</td><td>'+L(sub(k.it,C[k.c])*1.15)+'</td><td><span class="bd '+(k.e==="Pendiente"?"mid":"ok")+'">'+k.e+'</span></td><td>'+(k.e==="Pendiente"?'<button class="mini" type="button" data-conv="'+i+'">Convertir en venta</button>':'')+'</td></tr>';
     }).join("");
+    $("dvts").innerHTML=V.map(function(v){
+      return '<tr><td>'+v.n+'</td><td>'+v.c+'</td><td><span class="bd '+(v.t==="Crédito"?"mid":"ok")+'">'+v.t+'</span></td><td>'+L(v.m)+'</td></tr>';
+    }).join("");
     $("dcred").innerHTML=C.map(function(c,i){
       if(!i)return "";
       return '<tr><td>'+c.n+'</td><td>'+si(c.r)+'</td><td>'+si(c.m)+'</td><td>'+L(c.s)+'</td><td>'+(apto(c)?L(c.l):"—")+'</td><td><span class="bd '+(apto(c)?"ok":"bad")+'">'+(apto(c)?"Apto":"No apto")+'</span></td><td>'+(c.s>0?'<button class="mini" type="button" data-abono="'+i+'">Abono L 500</button>':'')+'</td></tr>';
@@ -520,6 +527,7 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
     }
     cart.forEach(function(x){P[x[0]].s-=x[1]});
     cart=[];
+    V.unshift({n:"000-001-01-"+String(fac).padStart(8,"0"),c:c.n,t:tipo==="credito"?"Crédito":"Contado",m:t});
     msg("Factura 000-001-01-"+String(fac++).padStart(8,"0")+" registrada por "+L(t)+(tipo==="credito"?" al crédito.":" de contado."),"ok");
     pintar();
   }
