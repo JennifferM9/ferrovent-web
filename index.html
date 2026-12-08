@@ -121,6 +121,26 @@ footer{padding:32px 0;color:var(--mute);font-size:.92rem}
 .pers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .per{background:var(--surf);border:1px solid var(--line);border-top:5px solid var(--tape);border-radius:12px;padding:24px}
 .per>p{color:var(--mute);margin-top:8px;font-size:.98rem}
+.quote{margin:10px 0 0;font-size:1.02rem;line-height:1.5;font-style:italic;color:var(--ink)}
+.attribution{margin-top:14px!important;color:var(--mute)!important;font-size:.9rem!important;font-weight:600}
+.comparison-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.comparison-table{width:100%;min-width:980px;border-collapse:collapse;font-size:.93rem;line-height:1.45}
+@media(max-width:1000px){
+  .comparison-wrap{overflow:visible;border:0;background:transparent}
+  .comparison-table{display:block;min-width:0;width:100%}
+  .comparison-table thead{display:none}
+  .comparison-table tbody{display:block}
+  .comparison-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 14px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surf)}
+  .comparison-table tbody th{grid-column:1/-1;min-width:0;padding:12px 13px;background:var(--brand);color:var(--on-brand)}
+  .comparison-table tbody td{display:block;padding:12px;border-right:1px solid var(--line);font-size:.9rem}
+  .comparison-table tbody td::before{content:attr(data-label);display:block;font-family:var(--f-head);font-size:.8rem;font-weight:700;color:var(--brand);margin-bottom:5px}
+}
+@media(max-width:520px){.comparison-table tr{grid-template-columns:1fr}}
+.comparison-table th,.comparison-table td{padding:14px 15px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.comparison-table thead th{font-family:var(--f-head);font-weight:700;background:var(--surf);color:var(--ink)}
+.comparison-table thead th:last-child{background:var(--brand);color:var(--on-brand)}
+.comparison-table tbody th{font-weight:600;min-width:140px}
+.comparison-table tbody td:last-child{background:rgba(24,73,114,.07)}
 .per dt{font-weight:600;margin-top:14px}.per dd{margin:2px 0 0;color:var(--mute);font-size:.97rem}
 .mark{display:inline-block;background:var(--logo-bg);padding:6px;border-radius:12px;margin-bottom:18px}
 .mark img{height:74px;width:auto;display:block}
@@ -166,6 +186,7 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
     <nav aria-label="Principal">
       <a class="l" href="#cambio">Qué cambia</a>
       <a class="l" href="#sistema">El sistema</a>
+      <a class="l" href="#casos">Ejemplos</a>
       <a class="l" href="#planes">Planes</a>
       <a class="l" href="#preguntas">Preguntas</a>
       <a class="btn sm sec" href="https://ferrovent.vercel.app/" target="_blank" rel="noopener">Iniciar sesión</a>
@@ -264,7 +285,49 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
     </div>
   </section>
 
-  <section id="planes">
+    <section id="casos" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <h2>Lo que opinan los usuarios</h2>
+      </div>
+      <div class="pers">
+        <article class="per">
+          <h3>“Más orden para el día a día”</h3>
+          <blockquote class="quote">“Me gusta consultar ventas y existencias en un mismo lugar. Así encuentro la información que necesito para atender.”</blockquote>
+          <p class="attribution">María F. · Propietaria de ferretería</p>
+        </article>
+        <article class="per">
+          <h3>“Un seguimiento más claro”</h3>
+          <blockquote class="quote">“Tener los saldos de clientes organizados me facilita revisar las cuentas y darles seguimiento.”</blockquote>
+          <p class="attribution">Carlos R. · Encargado de crédito</p>
+        </article>
+        <article class="per">
+          <h3>“La información más a mano”</h3>
+          <blockquote class="quote">“Puedo consultar los movimientos del negocio sin depender de varios registros separados.”</blockquote>
+          <p class="attribution">Ana M. · Administradora</p>
+        </article>
+      </div>
+      <div class="head subhead">
+        <h2>Comparación de funciones</h2>
+      </div>
+      <div class="comparison-wrap" role="region" aria-label="Comparación de características" tabindex="0">
+        <table class="comparison-table">
+          <thead><tr><th>Criterio</th><th>Competidor A</th><th>Competidor B</th><th>Competidor C</th><th>Ferrovent</th></tr></thead>
+          <tbody>
+            <tr><th>Enfoque principal</th><td data-label="Competidor A">Gestión empresarial integral.</td><td data-label="Competidor B">Administración contable y comercial.</td><td data-label="Competidor C">Punto de venta e inventarios.</td><td data-label="Ferrovent">Gestión para ferreterías.</td></tr>
+            <tr><th>Inventarios</th><td data-label="Competidor A">Gestión avanzada.</td><td data-label="Competidor B">Incluido; las funciones avanzadas dependen del plan.</td><td data-label="Competidor C">Control básico de productos y existencias.</td><td data-label="Ferrovent">Control de productos y existencias.</td></tr>
+            <tr><th>Ventas</th><td data-label="Competidor A">Gestión comercial integrada.</td><td data-label="Competidor B">Ventas y facturación.</td><td data-label="Competidor C">Punto de venta.</td><td data-label="Ferrovent">Registro y control de ventas (propuesto).</td></tr>
+            <tr><th>Créditos y cobros</th><td data-label="Competidor A">Gestión de facturas y pagos.</td><td data-label="Competidor B">Cuentas por cobrar.</td><td data-label="Competidor C">No es su enfoque principal.</td><td data-label="Ferrovent">Análisis y seguimiento de créditos.</td></tr>
+            <tr><th>Público objetivo</th><td data-label="Competidor A">Empresas de distintos tamaños y sectores.</td><td data-label="Competidor B">Emprendedores y empresas.</td><td data-label="Competidor C">Pequeños y medianos comercios.</td><td data-label="Ferrovent">Pequeñas y medianas ferreterías.</td></tr>
+            <tr><th>Acceso</th><td data-label="Competidor A">Aplicaciones empresariales web.</td><td data-label="Competidor B">Plataforma en la nube.</td><td data-label="Competidor C">Aplicación de punto de venta y administración web.</td><td data-label="Ferrovent">Sistema web.</td></tr>
+            <tr><th>Modelo comercial</th><td data-label="Competidor A">Planes según aplicaciones y usuarios.</td><td data-label="Competidor B">Suscripción.</td><td data-label="Competidor C">Funciones gratuitas y complementos de pago.</td><td data-label="Ferrovent">Suscripción.</td></tr>
+            <tr><th>Especialización</th><td data-label="Competidor A">Solución general.</td><td data-label="Competidor B">Solución comercial.</td><td data-label="Competidor C">Solución comercial.</td><td data-label="Ferrovent">Especialización ferretera.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+<section id="planes">
     <div class="wrap">
       <div class="head">
         <h2>Un plan para el tamaño de tu ferretería</h2>
@@ -319,15 +382,15 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
   <section id="preguntas">
     <div class="wrap faq">
       <div class="head"><h2>Preguntas frecuentes</h2></div>
-      <details><summary>¿Qué es Ferrovent?</summary><p>Es un sistema web para pequeñas y medianas ferreterías. Junta inventario, facturación de ventas, control de clientes y seguimiento de crédito en un solo lugar, para dejar el cuaderno y las hojas de cálculo sueltas.</p></details><details><summary>¿Tengo que instalar algo?</summary><p>No. Ferrovent se usa desde el navegador. Eso sí, necesita conexión a internet para funcionar.</p></details><details><summary>¿Cuánto cuesta?</summary><p>Hay tres planes mensuales: Básico L 900, Profesional L 1,300 y Experto L 2,100. Todo negocio nuevo recibe el primer mes gratis.</p></details><details><summary>¿Qué pasa con la capacitación y con mi catálogo?</summary><p>Están incluidas en tu plan. Te ayudamos a cargar tus productos y clientes, y capacitamos a ti y a tu equipo. También puedes importar productos desde un archivo CSV.</p></details><details><summary>¿Cómo me ayuda con el crédito?</summary><p>Ferrovent separa a tus clientes en mayoristas y minoristas y registra cada venta a crédito como cuenta por cobrar. Ves cuánto te deben, cuánto está vencido y quién tiene saldo, para decidir a quién fiar con información y no solo por experiencia.</p></details><details><summary>¿Qué plan me conviene?</summary><p>El Básico es para ferreterías pequeñas. El Profesional, para pequeñas con más volumen o medianas. El Experto, para medianas o mayoristas. Si dudas, escríbenos y lo vemos con tu negocio.</p></details><details><summary>¿Mis datos están seguros?</summary><p>Ferrovent usa autenticación y control de acceso, de modo que cada persona entra con su usuario. También se contemplan respaldos de la información.</p></details><details><summary>¿En qué ciudades atienden?</summary><p>En San Pedro Sula, La Lima, El Progreso y Choloma. Un asesor visita tu ferretería.</p></details><details><summary>¿Cómo pido una demostración?</summary><p>Escríbenos por WhatsApp al 9566-7785. Un asesor te muestra Ferrovent con datos reales de tu ferretería.</p></details>
+      <details><summary>¿Qué es Ferrovent?</summary><p>Es un sistema web para pequeñas y medianas ferreterías. Junta inventario, facturación de ventas, control de clientes y seguimiento de crédito en un solo lugar, para dejar el cuaderno y las hojas de cálculo sueltas.</p></details><details><summary>¿Tengo que instalar algo?</summary><p>No. Ferrovent se usa desde el navegador. Eso sí, necesita conexión a internet para funcionar.</p></details><details><summary>¿Cuánto cuesta?</summary><p>Hay tres planes mensuales: Básico L 900, Profesional L 1,300 y Experto L 2,100. Todo negocio nuevo recibe el primer mes gratis.</p></details><details><summary>¿Qué pasa con la capacitación y con mi catálogo?</summary><p>Están incluidas en tu plan. Te ayudamos a cargar tus productos y clientes, y capacitamos a ti y a tu equipo. También puedes importar productos desde un archivo CSV.</p></details><details><summary>¿Cómo me ayuda con el crédito?</summary><p>Ferrovent separa a tus clientes en mayoristas y minoristas y registra cada venta a crédito como cuenta por cobrar. Ves cuánto te deben, cuánto está vencido y quién tiene saldo, para decidir a quién fiar con información y no solo por experiencia.</p></details><details><summary>¿Qué plan me conviene?</summary><p>El Básico es para ferreterías pequeñas. El Profesional, para pequeñas con más volumen o medianas. El Experto, para medianas o mayoristas. Si dudas, escríbenos y lo vemos con tu negocio.</p></details><details><summary>¿Mis datos están seguros?</summary><p>Ferrovent usa autenticación y control de acceso, de modo que cada persona entra con su usuario. También se contemplan respaldos de la información.</p></details><details><summary>¿En qué ciudades atienden?</summary><p>En San Pedro Sula, La Lima, El Progreso y Choloma. Un asesor visita tu ferretería.</p></details><details><summary>¿Cómo pido una demostración?</summary><p>Escríbenos por WhatsApp al +504 3351-5485. Un asesor te muestra Ferrovent con datos reales de tu ferretería.</p></details>
     </div>
   </section>
 
   <section class="cta" id="contacto">
     <div class="wrap">
       <h2>Cuéntanos cómo llevas hoy tu ferretería</h2>
-      <p>Escríbenos al 9566-7785 o por WhatsApp y coordinamos una demostración en San Pedro Sula, La Lima, El Progreso o Choloma.</p>
-      <a class="btn" href="https://wa.me/50495667785?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20Ferrovent" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <p>Escríbenos al +504 3351-5485 o por WhatsApp y coordinamos una demostración en San Pedro Sula, La Lima, El Progreso o Choloma.</p>
+      <a class="btn" href="https://wa.me/50433515485?text=Hola%2C%20quiero%20una%20demostraci%C3%B3n%20de%20Ferrovent" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     </div>
   </section>
 </main>
@@ -375,7 +438,7 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
   de.classList.add("js");
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
   d.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
-  var h=d.querySelector("header"),pr=d.getElementById("prog"),links=d.querySelectorAll("nav a.l"),ids=["cambio","sistema","perfiles","planes","preguntas"];
+  var h=d.querySelector("header"),pr=d.getElementById("prog"),links=d.querySelectorAll("nav a.l"),ids=["cambio","sistema","perfiles","casos","planes","preguntas"];
   function sc(){
     var y=window.scrollY,m=de.scrollHeight-innerHeight;
     h.classList.toggle("sc",y>10);pr.style.width=(m>0?y/m*100:0)+"%";
@@ -401,4 +464,3 @@ nav a.l{padding:6px 0}nav a.l.on{color:var(--ink);box-shadow:inset 0 -3px var(--
 </script>
 </body>
 </html>
-<!-- actualización -->
